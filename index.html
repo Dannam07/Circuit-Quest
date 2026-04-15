@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circuit Quest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="logo">Circuit Quest</div>
+        <div class="instructions">
+            <strong>Objetivo:</strong> Conecta la batería, la resistencia, el interruptor y el LED en serie para encenderlo.
+        </div>
+        <div class="controls">
+            <button id="btn-simulate" class="btn primary">⚡ Simular</button>
+            <button id="btn-reset" class="btn secondary">🔄 Reiniciar</button>
+        </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+        <svg id="wire-layer"></svg>
+        
+        <!-- Components pre-placed on board -->
+        <div class="component" id="comp-battery" style="left: 100px; top: 250px;">
+            <div class="comp-label">Batería 9V</div>
+            <div class="comp-icon">🔋</div>
+            <div class="terminal out" data-id="batt-out" data-comp="battery" title="Positivo (+)"></div>
+            <div class="terminal in" data-id="batt-in" data-comp="battery" title="Negativo (-)"></div>
+        </div>
+
+        <div class="component" id="comp-resistor" style="left: 300px; top: 150px;">
+            <div class="comp-label">Resistencia</div>
+            <div class="comp-icon">〰️</div>
+            <div class="terminal in" data-id="res-in" data-comp="resistor"></div>
+            <div class="terminal out" data-id="res-out" data-comp="resistor"></div>
+        </div>
+
+        <div class="component" id="comp-switch" style="left: 550px; top: 150px;">
+            <div class="comp-label">Interruptor</div>
+            <div class="comp-icon">⑃</div>
+            <div class="terminal in" data-id="sw-in" data-comp="switch"></div>
+            <div class="terminal out" data-id="sw-out" data-comp="switch"></div>
+        </div>
+
+        <div class="component" id="comp-led" style="left: 750px; top: 250px;">
+            <div class="comp-label">LED</div>
+            <div class="comp-icon" id="led-bulb">🤍</div>
+            <div class="terminal in" data-id="led-in" data-comp="led" title="Ánodo (+)"></div>
+            <div class="terminal out" data-id="led-out" data-comp="led" title="Cátodo (-)"></div>
+        </div>
+    </main>
+
+    <!-- Modal for messages -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <h2 id="modal-title">Mensaje</h2>
+            <p id="modal-message">Descripción del estado.</p>
+            <button id="modal-btn" class="btn primary">Continuar</button>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
